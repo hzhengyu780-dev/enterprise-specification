@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ees.local/schemas/decision_point_registry.schema.json",
+  "title": "Decision Point Registry",
+  "type": "object",
+  "required": ["registry_id", "company_id", "version", "status", "decisions"],
+  "properties": {
+    "registry_id": {"type": "string"},
+    "company_id": {"type": "string"},
+    "version": {"type": "string"},
+    "status": {"enum": ["DRAFT", "PROPOSED", "APPROVED", "SUPERSEDED"]},
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["decision_id", "workflow_id", "owner", "authority_source", "inputs", "expected_outputs", "risk", "reversibility", "required_evidence", "implementation_class", "completion_condition", "stop_conditions", "escalation_target"],
+        "properties": {
+          "decision_id": {"type": "string"},
+          "workflow_id": {"type": "string"},
+          "owner": {"type": "string"},
+          "authority_source": {"type": "string"},
+          "inputs": {"type": "array", "items": {"type": "string"}},
+          "expected_outputs": {"type": "array", "items": {"type": "string"}},
+          "known_rules": {"type": "array", "items": {"type": "string"}},
+          "uncertainty": {"enum": ["NONE", "LOW", "MEDIUM", "HIGH"]},
+          "risk": {"enum": ["LOW", "MEDIUM", "HIGH", "CRITICAL"]},
+          "reversibility": {"enum": ["REVERSIBLE", "PARTIAL", "IRREVERSIBLE"]},
+          "required_evidence": {"type": "array", "items": {"type": "string"}},
+          "implementation_class": {"enum": ["DETERMINISTIC", "AGENT_ASSISTED", "HUMAN_AUTHORITY", "CROSS_DOMAIN"]},
+          "completion_condition": {"type": "string"},
+          "stop_conditions": {"type": "array", "items": {"type": "string"}},
+          "escalation_target": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

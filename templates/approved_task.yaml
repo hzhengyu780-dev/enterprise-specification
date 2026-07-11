@@ -1,0 +1,16 @@
+task_id: replace-me
+status: proposed
+assigned_role: replace-me
+scope: []
+non_goals: []
+authoritative_inputs: []
+expected_outputs: []
+acceptance_criteria: []
+required_tests: []
+required_evidence: []
+dependencies: []
+known_risks: []
+escalation_target: replace-me
+approval:
+  approved_by: null
+  approved_at: null

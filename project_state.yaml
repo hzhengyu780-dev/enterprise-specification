@@ -1,0 +1,30 @@
+document:
+  type: project_context
+  version: 0.1.0
+  status: draft
+system:
+  constitution_version: 0.4.0
+  specification_version: 0.1.0
+  sdk_version: 0.1.0
+  projects_version: 0.1.0
+objective: Establish the first governed and reproducible Enterprise Agent Factory construction loop.
+current_phase: pilot_business_truth_confirmation
+active_adr: null
+active_task: null
+approved_pilot: shipment_order_organization
+decisions:
+  company_world_is_core_intermediate_representation: approved
+  architect_agent_is_factory_engineering_architect: approved
+  factory_skills_split_between_specification_sdk_and_projects: approved
+  a2a_contract_before_general_orchestrator: approved
+  sdk_primary_language_python: approved
+  first_pilot_shipment_order_organization: approved
+  repository_depth_validated_foundation: approved
+  normative_language_english: approved
+  code_ownership_three_class_model: approved
+validation_state: foundation_validated
+known_constraints:
+  - No live Factory dependency is permitted in delivered Company Runtime.
+  - Company-specific business meaning must not be placed in reusable SDK code.
+  - General multi-Agent orchestration requires validated cross-domain evidence.
+next_required_action: confirm_shipment_pilot_business_truth

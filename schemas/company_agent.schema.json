@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ees.local/schemas/company_agent.schema.json",
+  "title": "Company Agent",
+  "type": "object",
+  "required": ["agent_id", "company_id", "version", "status", "role", "responsibility", "non_goals", "decision_point_refs", "accepted_inputs", "structured_outputs", "skills", "allowed_context", "allowed_proposals", "allowed_actions", "memory_contract_ref", "completion_condition", "stop_conditions", "resource_limits", "escalation_target", "evidence_requirements"],
+  "properties": {
+    "agent_id": {"type": "string"},
+    "company_id": {"type": "string"},
+    "version": {"type": "string"},
+    "status": {"enum": ["DRAFT", "PROPOSED", "APPROVED", "SUPERSEDED"]},
+    "role": {"type": "string"},
+    "responsibility": {"type": "string"},
+    "non_goals": {"type": "array", "items": {"type": "string"}},
+    "decision_point_refs": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "accepted_inputs": {"type": "array", "items": {"type": "string"}},
+    "structured_outputs": {"type": "array", "items": {"type": "string"}},
+    "skills": {"type": "array", "items": {"type": "string"}},
+    "allowed_context": {"type": "array", "items": {"type": "string"}},
+    "allowed_proposals": {"type": "array", "items": {"type": "string"}},
+    "allowed_actions": {"type": "array", "items": {"type": "string"}},
+    "memory_contract_ref": {"type": "string"},
+    "a2a_interaction_refs": {"type": "array", "items": {"type": "string"}},
+    "completion_condition": {"type": "string"},
+    "stop_conditions": {"type": "array", "items": {"type": "string"}},
+    "resource_limits": {
+      "type": "object",
+      "required": ["max_steps", "max_retries", "max_duration_seconds", "max_cost_units"],
+      "properties": {
+        "max_steps": {"type": "integer", "minimum": 1},
+        "max_retries": {"type": "integer", "minimum": 0},
+        "max_duration_seconds": {"type": "integer", "minimum": 1},
+        "max_cost_units": {"type": "number", "minimum": 0}
+      },
+      "additionalProperties": false
+    },
+    "escalation_target": {"type": "string"},
+    "evidence_requirements": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": false
+}

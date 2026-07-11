@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ees.local/schemas/workflow.schema.json",
+  "title": "Company Workflow",
+  "type": "object",
+  "required": ["workflow_id", "company_id", "version", "status", "owner", "trigger", "inputs", "outputs", "states", "steps", "decision_point_refs", "exceptions", "acceptance_criteria"],
+  "properties": {
+    "workflow_id": {"type": "string"},
+    "company_id": {"type": "string"},
+    "version": {"type": "string"},
+    "status": {"enum": ["DRAFT", "PROPOSED", "APPROVED", "SUPERSEDED"]},
+    "owner": {"type": "string"},
+    "trigger": {"type": "string"},
+    "inputs": {"type": "array", "items": {"type": "string"}},
+    "outputs": {"type": "array", "items": {"type": "string"}},
+    "states": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["step_id", "kind", "owner", "completion_condition"],
+        "properties": {
+          "step_id": {"type": "string"},
+          "kind": {"enum": ["SCRIPT", "RULE", "STATE_TRANSITION", "AGENT", "HUMAN", "A2A"]},
+          "owner": {"type": "string"},
+          "decision_point_ref": {"type": ["string", "null"]},
+          "completion_condition": {"type": "string"}
+        },
+        "additionalProperties": true
+      }
+    },
+    "decision_point_refs": {"type": "array", "items": {"type": "string"}},
+    "exceptions": {"type": "array", "items": {"type": "object"}},
+    "agent_refs": {"type": "array", "items": {"type": "string"}},
+    "a2a_refs": {"type": "array", "items": {"type": "string"}},
+    "context_memory_contract_refs": {"type": "array", "items": {"type": "string"}},
+    "safety_policy_ref": {"type": ["string", "null"]},
+    "evidence_requirements": {"type": "array", "items": {"type": "string"}},
+    "acceptance_criteria": {"type": "array", "items": {"type": "string"}, "minItems": 1}
+  },
+  "additionalProperties": false
+}

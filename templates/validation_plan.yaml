@@ -1,0 +1,29 @@
+validation_id: replace-me
+status: draft
+company_project_ref: replace-me
+scope: []
+excluded_scope: []
+tests:
+  - id: schema_conformance
+    required: true
+  - id: deterministic_workflow
+    required: true
+  - id: golden_case_replay
+    required: true
+  - id: exception_case_replay
+    required: true
+  - id: agent_contract
+    required: false
+  - id: authority_boundary
+    required: true
+  - id: a2a_loop_safety
+    required: false
+  - id: memory_isolation
+    required: false
+  - id: failure_recovery_idempotency
+    required: true
+  - id: factory_detachment
+    required: true
+evidence_requirements: []
+reviewer: reviewer_agent
+human_validation_required: true

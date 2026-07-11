@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ees.local/schemas/a2a_interaction.schema.json",
+  "title": "A2A Interaction",
+  "type": "object",
+  "required": ["interaction_id", "trace_id", "company_id", "relation_type", "sender", "receiver", "authority_basis", "active_scope", "requested_outcome", "inputs", "allowed_actions", "prohibited_actions", "data_scope", "response_contract", "completion_condition", "limits", "duplicate_key", "escalation_target", "status"],
+  "properties": {
+    "interaction_id": {"type": "string"},
+    "trace_id": {"type": "string"},
+    "parent_interaction_id": {"type": ["string", "null"]},
+    "company_id": {"type": "string"},
+    "relation_type": {"enum": ["QUERY", "REQUEST", "DELEGATION", "REVIEW", "EVENT"]},
+    "sender": {"type": "string"},
+    "receiver": {"type": "string"},
+    "authority_basis": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "active_scope": {"type": "string"},
+    "requested_outcome": {"type": "string"},
+    "inputs": {"type": "object"},
+    "allowed_actions": {"type": "array", "items": {"type": "string"}},
+    "prohibited_actions": {"type": "array", "items": {"type": "string"}},
+    "data_scope": {"type": "array", "items": {"type": "string"}},
+    "evidence_refs": {"type": "array", "items": {"type": "string"}},
+    "response_contract": {"type": "string"},
+    "completion_condition": {"type": "string"},
+    "limits": {
+      "type": "object",
+      "required": ["max_hops", "max_retries", "timeout_seconds", "max_cost_units"],
+      "properties": {
+        "max_hops": {"type": "integer", "minimum": 1},
+        "max_retries": {"type": "integer", "minimum": 0},
+        "timeout_seconds": {"type": "integer", "minimum": 1},
+        "max_cost_units": {"type": "number", "minimum": 0}
+      },
+      "additionalProperties": false
+    },
+    "duplicate_key": {"type": "string"},
+    "escalation_target": {"type": "string"},
+    "status": {"enum": ["PROPOSED", "ACCEPTED", "REJECTED", "COUNTERED", "EXECUTING", "COMPLETED", "BLOCKED", "EXPIRED", "CLOSED"]},
+    "result_evidence_refs": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ees.local/schemas/company_project_manifest.schema.json",
+  "title": "Company Project Manifest",
+  "type": "object",
+  "required": ["project_id", "company_id", "version", "status", "company_world_version", "specification_refs", "artifacts", "runtime_dependencies", "company_owned_identities", "validation_evidence_refs", "factory_detachment"],
+  "properties": {
+    "project_id": {"type": "string"},
+    "company_id": {"type": "string"},
+    "version": {"type": "string"},
+    "status": {"enum": ["DRAFT", "CANDIDATE", "APPROVED", "DELIVERED", "SUPERSEDED"]},
+    "company_world_version": {"type": "string"},
+    "specification_refs": {"type": "array", "items": {"type": "string"}},
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["artifact_id", "kind", "path", "code_class", "version", "checksum", "owner"],
+        "properties": {
+          "artifact_id": {"type": "string"},
+          "kind": {"type": "string"},
+          "path": {"type": "string"},
+          "code_class": {"enum": ["FACTORY_INTERNAL", "DELIVERABLE_RUNTIME_CAPABILITY", "COMPANY_SPECIFIC"]},
+          "version": {"type": "string"},
+          "checksum": {"type": "string"},
+          "owner": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "runtime_dependencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["artifact_id", "version", "checksum", "authoritative_owner", "credential_owner", "runtime_necessity"],
+        "properties": {
+          "artifact_id": {"type": "string"},
+          "version": {"type": "string"},
+          "checksum": {"type": "string"},
+          "authoritative_owner": {"type": "string"},
+          "credential_owner": {"type": "string"},
+          "runtime_necessity": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "company_owned_identities": {"type": "array", "items": {"type": "string"}},
+    "validation_evidence_refs": {"type": "array", "items": {"type": "string"}},
+    "unresolved_risks": {"type": "array", "items": {"type": "string"}},
+    "approval_refs": {"type": "array", "items": {"type": "string"}},
+    "factory_detachment": {
+      "type": "object",
+      "required": ["status", "test_results", "validated_by"],
+      "properties": {
+        "status": {"enum": ["NOT_STARTED", "FAILED", "PASSED"]},
+        "test_results": {"type": "array", "items": {"type": "string"}},
+        "validated_by": {"type": ["string", "null"]}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

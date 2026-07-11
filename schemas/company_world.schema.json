@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ees.local/schemas/company_world.schema.json",
+  "title": "Company World",
+  "type": "object",
+  "required": ["company_id", "version", "status", "scope", "business_truth_refs", "terms", "entities", "relationships", "events", "states", "roles", "goals", "constraints", "rules", "systems", "workflows", "evidence_refs"],
+  "properties": {
+    "company_id": {"type": "string", "minLength": 1},
+    "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "status": {"enum": ["DRAFT", "PROPOSED", "APPROVED", "SUPERSEDED", "REJECTED"]},
+    "scope": {"type": "string", "minLength": 1},
+    "business_truth_refs": {"type": "array", "items": {"type": "string"}},
+    "terms": {"type": "array", "items": {"$ref": "#/$defs/namedArtifact"}},
+    "entities": {"type": "array", "items": {"$ref": "#/$defs/namedArtifact"}},
+    "relationships": {"type": "array", "items": {"$ref": "#/$defs/namedArtifact"}},
+    "events": {"type": "array", "items": {"$ref": "#/$defs/namedArtifact"}},
+    "states": {"type": "array", "items": {"$ref": "#/$defs/namedArtifact"}},
+    "roles": {"type": "array", "items": {"$ref": "#/$defs/namedArtifact"}},
+    "goals": {"type": "array", "items": {"$ref": "#/$defs/namedArtifact"}},
+    "constraints": {"type": "array", "items": {"$ref": "#/$defs/namedArtifact"}},
+    "rules": {"type": "array", "items": {"$ref": "#/$defs/namedArtifact"}},
+    "systems": {"type": "array", "items": {"$ref": "#/$defs/namedArtifact"}},
+    "workflows": {"type": "array", "items": {"$ref": "#/$defs/namedArtifact"}},
+    "evidence_refs": {"type": "array", "items": {"type": "string"}},
+    "assumptions": {"type": "array", "items": {"type": "string"}},
+    "unresolved_questions": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {
+    "namedArtifact": {
+      "type": "object",
+      "required": ["id", "name", "status"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "name": {"type": "string", "minLength": 1},
+        "status": {"enum": ["CONFIRMED", "PROPOSED", "ASSUMED", "UNRESOLVED"]},
+        "authority_ref": {"type": ["string", "null"]},
+        "evidence_refs": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

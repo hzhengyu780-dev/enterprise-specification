@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ees.local/schemas/company_world_gap_analysis.schema.json",
+  "title": "Company World Gap Analysis",
+  "type": "object",
+  "required": ["analysis_id", "company_id", "company_world_version", "status", "gaps"],
+  "properties": {
+    "analysis_id": {"type": "string", "minLength": 1},
+    "company_id": {"type": "string", "minLength": 1},
+    "company_world_version": {"type": "string"},
+    "status": {"enum": ["DRAFT", "PROPOSED", "REVIEWED", "RESOLVED"]},
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["gap_id", "category", "statement", "impact", "required_authority", "status"],
+        "properties": {
+          "gap_id": {"type": "string"},
+          "category": {"enum": ["MISSING", "CONFLICTING", "UNOWNED", "UNSUPPORTED", "UNVALIDATED"]},
+          "statement": {"type": "string", "minLength": 1},
+          "impact": {"type": "string", "minLength": 1},
+          "required_authority": {"type": "string", "minLength": 1},
+          "evidence_refs": {"type": "array", "items": {"type": "string"}},
+          "status": {"enum": ["OPEN", "BLOCKING", "RESOLVED", "ACCEPTED_RISK"]}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,25 @@
+document:
+  type: project_context
+  version: 0.1.0
+  status: draft
+project:
+  id: replace-me
+  company_id: replace-me
+  objective: replace-me
+  smallest_complete_enterprise_loop: replace-me
+authority:
+  human_authority: replace-me
+  architect_agent: architect_agent
+  developer_agent: developer_agent
+  reviewer_agent: reviewer_agent
+versions:
+  constitution: 0.4.0
+  specification: 0.1.0
+  sdk: 0.1.0
+  projects: 0.1.0
+active_adr: null
+active_task: null
+construction_stage: project_initiation
+known_constraints: []
+unresolved_questions: []
+validation_state: not_started

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ees.local/schemas/pattern_candidate.schema.json",
+  "title": "Pattern Candidate",
+  "type": "object",
+  "required": ["candidate_id", "candidate_type", "status", "source_project_refs", "problem", "proposed_boundary", "evidence_refs", "counterevidence", "limitations", "transfer_conditions", "company_permission", "redaction_status", "applicability", "prohibited_generalization", "proposed_destination", "architect_analysis", "reviewer_assessment", "required_approval"],
+  "properties": {
+    "candidate_id": {"type": "string"},
+    "candidate_type": {"enum": ["RULE", "SDK_CAPABILITY", "FACTORY_SKILL", "WORKFLOW", "VALIDATION_PATTERN", "ARCHITECTURE", "TERMINOLOGY"]},
+    "status": {"enum": ["CANDIDATE", "ANALYZED", "REVIEWED", "APPROVED", "REJECTED", "PROMOTED"]},
+    "source_project_refs": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "problem": {"type": "string"},
+    "proposed_boundary": {"type": "string"},
+    "evidence_refs": {"type": "array", "items": {"type": "string"}},
+    "counterevidence": {"type": "array", "items": {"type": "string"}},
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "transfer_conditions": {"type": "array", "items": {"type": "string"}},
+    "company_permission": {"enum": ["NOT_REQUIRED", "PENDING", "GRANTED", "DENIED"]},
+    "redaction_status": {"enum": ["NOT_REQUIRED", "PENDING", "COMPLETE"]},
+    "applicability": {"type": "string"},
+    "prohibited_generalization": {"type": "array", "items": {"type": "string"}},
+    "proposed_destination": {"type": "string"},
+    "architect_analysis": {"type": ["string", "null"]},
+    "reviewer_assessment": {"type": ["string", "null"]},
+    "required_approval": {"type": ["string", "null"]}
+  },
+  "additionalProperties": false
+}
